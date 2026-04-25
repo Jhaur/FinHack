@@ -1,0 +1,282 @@
+/*
+ * ============================================================
+ * PACKAGE DECISIONS — Glassmorphism UI Redesign
+ * ============================================================
+ *
+ * @tsparticles/react — REJECTED
+ *   Adds ~45KB gzipped for particle effects. CSS-animated gradient
+ *   orbs achieve the same ambient motion at zero bundle cost.
+ *
+ * react-parallax-tilt — REJECTED
+ *   Adds ~8KB for card tilt. Framer Motion `whileHover` with
+ *   `rotateX`/`rotateY` achieves equivalent tilt with no new dep.
+ *
+ * tailwind-glassmorphism — REJECTED
+ *   Not compatible with Tailwind CSS v4's `@theme` / `@layer`
+ *   system. Custom `@layer` utility classes in this file provide
+ *   the same reusable glass tiers with full control.
+ *
+ * ============================================================
+ */
+
+@import "tailwindcss";
+
+@theme {
+  --animate-shimmer: shimmer 2s linear infinite;
+
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+/* ============================================================
+   Glass Theme — CSS Custom Properties
+   ============================================================ */
+
+:root {
+  /* Glass tier: light — buttons, chips, secondary controls */
+  --glass-light-bg: rgba(255, 255, 255, 0.55);
+  --glass-light-blur: 8px;
+  --glass-light-border: rgba(255, 255, 255, 0.6);
+
+  /* Glass tier: medium — cards, content sections, inputs */
+  --glass-medium-bg: rgba(255, 255, 255, 0.72);
+  --glass-medium-blur: 16px;
+  --glass-medium-border: rgba(255, 255, 255, 0.7);
+
+  /* Glass tier: heavy — header dropdowns, sidebar, modals, chat */
+  --glass-heavy-bg: rgba(255, 255, 255, 0.65);
+  --glass-heavy-blur: 24px;
+  --glass-heavy-border: rgba(255, 255, 255, 0.5);
+
+  /* Glass tier: solid — high readability panels */
+  --glass-solid-bg: rgba(255, 255, 255, 0.9);
+  --glass-solid-blur: 32px;
+  --glass-solid-border: rgba(255, 255, 255, 0.7);
+
+  /* Color palette */
+  --glass-gradient-1: #1e1b4b; /* indigo-950 */
+  --glass-gradient-2: #312e81; /* indigo-900 */
+  --glass-gradient-3: #4c1d95; /* violet-900 */
+  --glass-gradient-4: #1e293b; /* slate-800 */
+  --glass-accent: #6366f1;     /* indigo-500 */
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background-color: #1e3a8a;
+    color: white;
+  }
+}
+
+/* ============================================================
+   Glass Utility Classes
+   ============================================================ */
+
+@layer utilities {
+  .glass-light {
+    background-color: var(--glass-light-bg, rgba(255, 255, 255, 0.15));
+    backdrop-filter: blur(var(--glass-light-blur, 8px));
+    -webkit-backdrop-filter: blur(var(--glass-light-blur, 8px));
+    border: 1px solid var(--glass-light-border, rgba(255, 255, 255, 0.25));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  }
+
+  .glass-light:hover {
+    background-color: rgba(255, 255, 255, 0.65);
+  }
+
+  .glass-light:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+  }
+
+  .glass-medium {
+    background-color: var(--glass-medium-bg, rgba(255, 255, 255, 0.25));
+    backdrop-filter: blur(var(--glass-medium-blur, 16px));
+    -webkit-backdrop-filter: blur(var(--glass-medium-blur, 16px));
+    border: 1px solid var(--glass-medium-border, rgba(255, 255, 255, 0.35));
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .glass-medium:hover {
+    background-color: rgba(255, 255, 255, 0.82);
+  }
+
+  .glass-medium:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+  }
+
+  .glass-heavy {
+    background-color: var(--glass-heavy-bg, rgba(255, 255, 255, 0.12));
+    backdrop-filter: blur(var(--glass-heavy-blur, 24px));
+    -webkit-backdrop-filter: blur(var(--glass-heavy-blur, 24px));
+    border: 1px solid var(--glass-heavy-border, rgba(255, 255, 255, 0.18));
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  }
+
+  .glass-heavy:hover {
+    background-color: rgba(255, 255, 255, 0.75);
+  }
+
+  .glass-heavy:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+  }
+
+  .glass-solid {
+    background-color: var(--glass-solid-bg, rgba(255, 255, 255, 0.85));
+    backdrop-filter: blur(var(--glass-solid-blur, 32px));
+    -webkit-backdrop-filter: blur(var(--glass-solid-blur, 32px));
+    border: 1px solid var(--glass-solid-border, rgba(255, 255, 255, 0.5));
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+
+  .glass-solid:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+  }
+
+  .glass-solid:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+  }
+}
+
+/* ============================================================
+   Animated Gradient Orbs
+   ============================================================ */
+
+@keyframes orb-drift-1 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(120px, -80px) scale(1.1);
+  }
+  66% {
+    transform: translate(-60px, 60px) scale(0.95);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes orb-drift-2 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-100px, 70px) scale(1.05);
+  }
+  66% {
+    transform: translate(80px, -50px) scale(0.9);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes orb-drift-3 {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(60px, 90px) scale(1.08);
+  }
+  66% {
+    transform: translate(-90px, -40px) scale(0.92);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+.orb-1 {
+  animation: orb-drift-1 25s ease-in-out infinite;
+  will-change: transform;
+}
+
+.orb-2 {
+  animation: orb-drift-2 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+.orb-3 {
+  animation: orb-drift-3 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ============================================================
+   Fallback: browsers without backdrop-filter support
+   ============================================================ */
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-light {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: none;
+  }
+
+  .glass-medium {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: none;
+  }
+
+  .glass-heavy {
+    background: rgba(255, 255, 255, 0.80);
+    backdrop-filter: none;
+  }
+
+  .glass-solid {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: none;
+  }
+}
+
+/* ============================================================
+   Mobile Performance Overrides
+   ============================================================ */
+
+@media (max-width: 767px) {
+  :root {
+    --glass-medium-blur: 12px;
+    --glass-heavy-blur: 16px;
+  }
+}
+
+/* ============================================================
+   Existing Animations
+   ============================================================ */
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(100%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}

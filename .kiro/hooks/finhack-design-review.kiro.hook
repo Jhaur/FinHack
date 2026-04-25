@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Finhack Design Review",
+  "description": "When a prompt is submitted, checks if system design is being discussed and reminds the agent to follow the FINHACK judging criteria and guidelines from the steering file.",
+  "version": "1",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Check if the user's message involves system design, architecture, infrastructure, cloud services, API design, database schema, or technical planning. If it does, read the steering file at .kiro/steering/finhack-guidelines.md and ensure all design decisions align with the TNG Digital FINHACK 2026 judging criteria: (1) AI & Intelligent Systems integration, (2) Technical Implementation quality, (3) Multi-Cloud Service Usage of 2+ platforms, (4) Impact & Feasibility, and (5) Presentation & Teamwork. Remind yourself of these criteria and apply them to your response. If the message is NOT about system design, ignore this hook and proceed normally."
+  }
+}
